@@ -1,44 +1,50 @@
 /*
   AICI SUNT POZELE ȘI TEXTELE.
   before = poza inițială, after = poza editată (din folderul "poze").
-  Dacă vrei să schimbi un text, modifici doar câmpul "text" de mai jos.
+  Textele se schimbă din câmpurile "titlu", "text" și "tehnici".
 */
 const lucrari = [
   {
-    titlu: "Schimbarea culorii",
+    titlu: "Air Force 1 Custom: dungi recolorate",
     before: "poze/schimbare culoare inainte.png",
     after:  "poze/schimbare culoare dupa.png",
-    text: "Am transformat accentele negre de pe o pereche de Air Force 1 custom în roșu aprins. Am selectat zonele colorate cu Select > Color Range, apoi am aplicat un strat de ajustare Hue/Saturation cu opțiunea Colorize, ca să schimb nuanța fără să pierd textura pensulației. Talpa și pielea albă au rămas neatinse datorită măștii de strat."
+    text: "Am transformat dungile negre pictate pe pantof în roșu aprins, păstrând pielea albă neatinsă.",
+    tehnici: "ajustare cromatică cu Hue/Saturation (Colorize), Blend If pentru protejarea zonelor albe, Curves pentru deschiderea tonurilor închise, măști de layer pentru corecția umbrelor."
   },
   {
-    titlu: "Schimbarea fundalului",
+    titlu: "Air Jordan 1 Travis Scott: schimbare de fundal",
     before: "poze/schimbare fundal inainte.png",
     after:  "poze/schimbare fundal dupa.png",
-    text: "Am scos perechea de Air Jordan 1 de pe parchetul din lemn și am pus-o pe un fundal deschis, curat, potrivit pentru un magazin online. Am decupat produsul cu Object Selection și Select and Mask, am rafinat marginile la șireturi, apoi am adăugat o umbră moale sub încălțăminte ca să nu pară că plutește."
+    text: "Am scos pantofii de pe parchet și i-am așezat pe un fundal de studio, cu umbre refăcute, ca într-o fotografie de catalog.",
+    tehnici: "selecție cu Select Subject și Quick Selection, rafinarea marginilor cu Select and Mask (Refine Edge, Decontaminate Colors), fundal cu Gradient Fill, umbre create pe layere Multiply cu Gaussian Blur, corecția tentei calde cu Hue/Saturation."
   },
   {
-    titlu: "Culoare nouă și gradient",
+    titlu: "Air Jordan 1 Chicago: colorway nou",
     before: "poze/schimbare culoare plus gradient inainte.jpg",
     after:  "poze/schimbare culoare plus gradinent dupa.jpg",
-    text: "Am creat o variantă nouă de culoare pentru un Air Jordan 1 \"Chicago\": părțile roșii au devenit albastre printr-un strat Hue/Saturation aplicat doar pe zonele selectate. Pe panoul din mijloc am adăugat un gradient de la negru la alb cu Gradient Tool pe o mască, pentru un efect de degradeu care nu există pe modelul original."
+    text: "Am creat un colorway nou pentru un model clasic, înlocuind roșul original cu albastru.",
+    tehnici: "ajustare cromatică selectivă cu Hue/Saturation pe canalul Reds, layere Solid Color în modul Multiply pentru recolorarea panourilor, măști de layer și selecții cu Quick Selection."
   },
   {
-    titlu: "Corecție de lumină și culoare",
-    before: "poze/poza-corectie-inainte.jpg",
-    after:  "poze/poza-corectie-dupa.jpg",
-    text: "Fotografia inițială era ștearsă și fără contrast. Am folosit Curves și Levels ca să întunec umbrele și să scot în evidență pantofii albi, am mărit saturația luminii calde din fundal cu Vibrance și am adăugat o vignetă discretă care atrage privirea spre produs."
-  },
-  {
-    titlu: "Reclamă cu produse",
+    titlu: "„Pe care le aleg?”: banner publicitar",
     before: "poze/reclama inainte.png",
     after:  "poze/reclama dupa.jpg",
-    text: "Am transformat o fotografie simplă într-o reclamă de tip \"pe care să le aleg?\". Am adăugat deasupra mâinilor două perechi de sneakers decupate în cercuri albe, cu umbră (Drop Shadow) pentru adâncime. Cu Liquify am mărit ușor ochii persoanei, ca expresia de indecizie să fie mai expresivă."
+    text: "Am construit o compoziție publicitară în care două perechi de sneakers apar în cercuri, deasupra mâinilor unei persoane indecise.",
+    tehnici: "manipulare grafică și compoziție, forme vectoriale (Ellipse Tool), Clipping Mask pentru încadrarea imaginilor în cercuri, Free Transform pentru scalare și poziționare, Layer Style (Drop Shadow)."
   },
   {
-    titlu: "Banner publicitar",
+    titlu: "Sweet Step: banner cu efect de profunzime",
     before: "poze/poza adidas banner inainte.png",
     after:  "poze/poza adidas banner dupa.jpg",
-    text: "Pornind de la o poză de catalog cu fundal alb, am creat bannerul de campanie \"Sweet Step\". Am pus un fundal roz în ton cu încălțămintea, am conturat produsul cu o formă albă cu margine roșie și am adăugat titlul cu text mare, contur și umbră, așezat în spatele pantofilor pentru un efect 3D."
+    text: "Am realizat un banner în care textul este așezat în spatele pantofilor, pentru un efect 3D folosit des în reclamele de sneakers.",
+    tehnici: "forme personalizate (Custom Shape) cu contur, ordonarea layerelor pentru efectul de profunzime, Type Tool, Layer Style (Stroke, Drop Shadow), conversie de culoare din Lab în RGB."
+  },
+  {
+    titlu: "Air Max 90: color grading cinematic",
+    before: "poze/poza-corectie-inainte.jpg",
+    after:  "poze/poza-corectie-dupa.jpg",
+    text: "Am transformat o fotografie de interior într-o imagine de campanie, cu pantofii luminoși pe un fundal întunecat.",
+    tehnici: "Smart Object și Camera Raw Filter (expunere, contrast, Highlights/Shadows, Texture, Clarity, Color Grading, Vignette, Sharpening), ajustări locale cu Curves și măști create cu Select Subject."
   }
 ];
 
@@ -64,6 +70,7 @@ lucrari.forEach((l, i) => {
       <span class="nr">Lucrarea ${String(i + 1).padStart(2, "0")}</span>
       <h3>${l.titlu}</h3>
       <p>${l.text}</p>
+      <p class="tehnici"><em>Tehnici de prelucrare:</em> ${l.tehnici}</p>
     </div>
   `;
   lista.appendChild(item);
